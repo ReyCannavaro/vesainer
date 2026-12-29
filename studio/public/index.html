@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vesainer Studio — Visual Review & Revision</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand-badge">VESAINER</div>
+          <select id="brandSelect" aria-label="Brand"></select>
+          <select id="postSelect" aria-label="Post"></select>
+          <select id="versionSelect" aria-label="Version"></select>
+        </div>
+
+        <div class="toolbar" role="toolbar" aria-label="Annotation tools">
+          <button class="tool-btn" data-tool="select" title="Pilih / Edit (V)">
+            <span>Pilih</span>
+          </button>
+          <button class="tool-btn active" data-tool="box" title="Tandai Kotak (R)">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+              <rect x="2.5" y="2.5" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <span>Kotak</span>
+          </button>
+          <button class="tool-btn" data-tool="circle" title="Tandai Lingkaran (C)">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+              <ellipse cx="8" cy="8" rx="5.5" ry="5.5" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <span>Lingkaran</span>
+          </button>
+
+          <div class="divider"></div>
+
+          <div class="color-swatches" id="colorSwatches" title="Warna penanda">
+            <button class="swatch active" data-color="#FF4D4F" style="--swatch:#FF4D4F" aria-label="Merah"></button>
+            <button class="swatch" data-color="#FAAD14" style="--swatch:#FAAD14" aria-label="Kuning"></button>
+            <button class="swatch" data-color="#13C2C2" style="--swatch:#13C2C2" aria-label="Cyan"></button>
+            <button class="swatch" data-color="#52C41A" style="--swatch:#52C41A" aria-label="Hijau"></button>
+          </div>
+
+          <div class="divider"></div>
+
+          <button id="safeZoneBtn" class="tool-btn" title="Tampilkan IG Safe Zone & Crop 3:4">
+            <span>IG Safe Zone</span>
+          </button>
+          <button id="compareBtn" class="tool-btn" title="Bandingkan dengan versi sebelumnya" hidden>
+            <span>Bandingkan</span>
+          </button>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="approveBtn" class="btn btn-secondary">Approve Final</button>
+          <button id="submitBtn" class="btn btn-primary">
+            Kirim Revisi ke Agent <span id="annoCountBadge" class="count-pill">0</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="slides-rail">
+          <div class="rail-header">Slides</div>
+          <div id="slidesList" class="slides-list"></div>
+        </aside>
+
+        <section class="canvas-stage" id="canvasStage">
+          <div class="stage-empty" id="emptyState" hidden>
+            <p>Belum ada brand atau post yang dipilih.</p>
+            <p class="muted">Buat brand dan post lewat agent dulu, lalu buka kembali Studio.</p>
+          </div>
+
+          <div class="stage-viewport" id="stageViewport" hidden>
+            <div class="slide-frame-wrap">
+              <div class="frame-label" id="activeSlideLabel">slide-1.png</div>
+              <div class="canvas-container" id="canvasContainer">
+                <img id="slideImage" alt="Slide preview" draggable="false" />
+                <canvas id="overlayCanvas"></canvas>
+                <div id="safeZoneOverlay" class="safe-zone-overlay" hidden>
+                  <div class="safe-zone-profile-crop">
+                    <span>Crop Grid Profil (3:4)</span>
+                  </div>
+                  <div class="safe-zone-carousel-icon">Carousel Icon</div>
+                  <div class="safe-zone-margin"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide-frame-wrap" id="compareWrap" hidden>
+              <div class="frame-label" id="compareSlideLabel">Versi Sebelumnya</div>
+              <div class="canvas-container">
+                <img id="compareImage" alt="Previous version preview" draggable="false" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="inspector-panel">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="annotations">Catatan (<span id="tabAnnoCount">0</span>)</button>
+            <button class="tab-btn" data-tab="caption">Caption</button>
+            <button class="tab-btn" data-tab="brief">Brief</button>
+          </div>
+
+          <div class="tab-body active" id="tab-annotations">
+            <div class="hint-box">
+              Pilih <strong>Kotak</strong> atau <strong>Lingkaran</strong>, lalu tarik di atas gambar untuk menandai area yang perlu diperbaiki.
+            </div>
+            <div id="annotationsList" class="annotations-list"></div>
+          </div>
+
+          <div class="tab-body" id="tab-caption">
+            <div class="caption-toolbar">
+              <span class="muted">Edit caption sekaligus jika perlu penyesuaian:</span>
+              <button id="copyCaptionBtn" class="btn-mini">Copy</button>
+            </div>
+            <textarea id="captionInput" class="caption-editor" placeholder="Belum ada caption.md..."></textarea>
+            <div class="caption-meta"><span id="captionChars">0</span> karakter</div>
+          </div>
+
+          <div class="tab-body" id="tab-brief">
+            <pre id="briefViewer" class="brief-viewer">Belum ada brief.md.</pre>
+          </div>
+        </aside>
+      </main>
+
+      <div id="toastModal" class="modal-backdrop" hidden>
+        <div class="modal-card">
+          <h2 id="modalTitle">Revisi Terkirim</h2>
+          <p id="modalBody"></p>
+          <button id="modalCloseBtn" class="btn btn-primary">Oke</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

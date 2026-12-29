@@ -1,0 +1,14 @@
+{
+  "name": "vesainer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal AI Designer Assistant for brand-consistent social media photo feeds with visual annotation review",
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "studio": "node studio/server.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.52.0"
+  }
+}
